@@ -322,6 +322,11 @@ type Config struct {
 	CustomManagedImageResourceGroupName string `mapstructure:"custom_managed_image_resource_group_name" required:"true"`
 	customManagedImageID                string
 
+	// Subscription ID of a custom managed image or gallery to use for your base image. If this
+	CustomManagedImageSubscriptionId string `mapstructure:"custom_managed_image_subscription_id" required:"false"`
+	// Name of a custom managed image gallery to use for your base image. If this value is set, do
+	CustomManagedImageGalleryName string `mapstructure:"custom_managed_image_gallery_name" required:"false"`
+
 	// Azure datacenter in which your VM will build.
 	Location string `mapstructure:"location"`
 	// Size of the VM used for building. This can be changed when you deploy a
@@ -1218,7 +1223,7 @@ func assertRequiredParametersSet(c *Config, errs *packersdk.MultiError) {
 	}
 
 	isImageUrl := c.ImageUrl != ""
-	isCustomManagedImage := c.CustomManagedImageName != "" || c.CustomManagedImageResourceGroupName != ""
+	isCustomManagedImage := c.CustomManagedImageName != "" || c.CustomManagedImageResourceGroupName != "" || c.CustomManagedImageSubscriptionId != "" || c.CustomManagedImageGalleryName != ""
 	isSharedGallery := c.SharedGallery.GalleryName != "" || c.SharedGallery.CommunityGalleryImageId != "" || c.SharedGallery.DirectSharedGalleryImageID != ""
 	isSharedGalleryViaID := c.SharedGallery.ID != ""
 	isPlatformImage := c.ImagePublisher != "" || c.ImageOffer != "" || c.ImageSku != ""

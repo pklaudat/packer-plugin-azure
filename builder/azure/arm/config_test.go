@@ -1701,6 +1701,8 @@ func TestConfigShouldRejectCustomAndPlatformManagedImageBuild(t *testing.T) {
 	config := map[string]interface{}{
 		"custom_managed_image_resource_group_name": "ignore",
 		"custom_managed_image_name":                "ignore",
+		"custom_managed_image_subscription_id":     "ignore",
+		"custom_managed_image_gallery_name":        "ignore",
 		"image_offer":                              "ignore",
 		"image_publisher":                          "ignore",
 		"image_sku":                                "ignore",
@@ -1726,6 +1728,8 @@ func TestConfigShouldRejectCustomAndImageUrlForManagedImageBuild(t *testing.T) {
 		"image_url": "ignore",
 		"custom_managed_image_resource_group_name": "ignore",
 		"custom_managed_image_name":                "ignore",
+		"custom_managed_image_subscription_id":     "ignore",
+		"custom_managed_image_gallery_name":        "ignore",
 		"location":                                 "ignore",
 		"subscription_id":                          "ignore",
 		"communicator":                             "none",
@@ -1747,6 +1751,8 @@ func TestConfigShouldRejectMalformedManageImageStorageAccountTypes(t *testing.T)
 	config := map[string]interface{}{
 		"custom_managed_image_resource_group_name": "ignore",
 		"custom_managed_image_name":                "ignore",
+		"custom_managed_image_subscription_id":     "ignore",
+		"custom_managed_image_gallery_name":        "ignore",
 		"location":                                 "ignore",
 		"subscription_id":                          "ignore",
 		"communicator":                             "none",
@@ -1769,6 +1775,8 @@ func TestConfigShouldRejectMalformedDiskCachingType(t *testing.T) {
 	config := map[string]interface{}{
 		"custom_managed_image_resource_group_name": "ignore",
 		"custom_managed_image_name":                "ignore",
+		"custom_managed_image_subscription_id":     "ignore",
+		"custom_managed_image_gallery_name":        "ignore",
 		"location":                                 "ignore",
 		"subscription_id":                          "ignore",
 		"communicator":                             "none",
@@ -1791,6 +1799,8 @@ func TestConfigShouldAcceptManagedImageStorageAccountTypes(t *testing.T) {
 	config := map[string]interface{}{
 		"custom_managed_image_resource_group_name": "ignore",
 		"custom_managed_image_name":                "ignore",
+		"custom_managed_image_subscription_id":     "ignore",
+		"custom_managed_image_gallery_name":        "ignore",
 		"location":                                 "ignore",
 		"subscription_id":                          "ignore",
 		"communicator":                             "none",
@@ -1817,6 +1827,8 @@ func TestConfigShouldAcceptDiskCachingTypes(t *testing.T) {
 	config := map[string]interface{}{
 		"custom_managed_image_resource_group_name": "ignore",
 		"custom_managed_image_name":                "ignore",
+		"custom_managed_image_subscription_id":     "ignore",
+		"custom_managed_image_gallery_name":        "ignore",
 		"location":                                 "ignore",
 		"subscription_id":                          "ignore",
 		"communicator":                             "none",

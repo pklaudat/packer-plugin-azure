@@ -50,6 +50,8 @@ type FlatConfig struct {
 	ImageUrl                                   *string                            `mapstructure:"image_url" required:"true" cty:"image_url" hcl:"image_url"`
 	CustomManagedImageName                     *string                            `mapstructure:"custom_managed_image_name" required:"true" cty:"custom_managed_image_name" hcl:"custom_managed_image_name"`
 	CustomManagedImageResourceGroupName        *string                            `mapstructure:"custom_managed_image_resource_group_name" required:"true" cty:"custom_managed_image_resource_group_name" hcl:"custom_managed_image_resource_group_name"`
+	CustomManagedImageSubscriptionId		   *string							  `mapstructure:"custom_managed_image_subscription_id" required:"false" cty:"custom_managed_image_subscription_id" hcl:"custom_managed_image_subscription_id"`
+	CustomManagedImageGalleryName 			   *string							  `mapstructure:"custom_managed_image_gallery_name" required:"false" cty:"custom_managed_image_gallery_name" hcl:"custom_managed_image_gallery_name"`
 	Location                                   *string                            `mapstructure:"location" cty:"location" hcl:"location"`
 	VMSize                                     *string                            `mapstructure:"vm_size" required:"false" cty:"vm_size" hcl:"vm_size"`
 	Spot                                       *FlatSpot                          `mapstructure:"spot" required:"false" cty:"spot" hcl:"spot"`
@@ -202,6 +204,8 @@ func (*FlatConfig) HCL2Spec() map[string]hcldec.Spec {
 		"image_url":                 &hcldec.AttrSpec{Name: "image_url", Type: cty.String, Required: false},
 		"custom_managed_image_name": &hcldec.AttrSpec{Name: "custom_managed_image_name", Type: cty.String, Required: false},
 		"custom_managed_image_resource_group_name": &hcldec.AttrSpec{Name: "custom_managed_image_resource_group_name", Type: cty.String, Required: false},
+		"custom_managed_image_subscription_id": &hcldec.AttrSpec{Name: "custom_managed_image_subscription_id", Type: cty.String, Required: false},
+		"custom_managed_image_gallery_name": &hcldec.AttrSpec{Name: "custom_managed_image_gallery_name", Type: cty.String, Required: false},
 		"location":                                &hcldec.AttrSpec{Name: "location", Type: cty.String, Required: false},
 		"vm_size":                                 &hcldec.AttrSpec{Name: "vm_size", Type: cty.String, Required: false},
 		"spot":                                    &hcldec.BlockSpec{TypeName: "spot", Nested: hcldec.ObjectSpec((*FlatSpot)(nil).HCL2Spec())},

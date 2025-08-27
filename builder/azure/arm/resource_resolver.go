@@ -17,6 +17,7 @@ import (
 
 	"github.com/hashicorp/go-azure-helpers/resourcemanager/commonids"
 	"github.com/hashicorp/go-azure-sdk/resource-manager/compute/2022-03-01/images"
+	"github.com/hashicorp/go-azure-sdk/resource-manager/compute/2023-07-03/galleryimages"
 )
 
 type resourceResolver struct {
@@ -50,12 +51,35 @@ func (s *resourceResolver) Resolve(c *Config) error {
 	}
 
 	if s.shouldResolveManagedImageName(c) {
-		image, err := findManagedImageByName(s.client, c.CustomManagedImageName, c.ClientConfig.SubscriptionID, c.CustomManagedImageResourceGroupName)
+		defaultSubscriptionId := c.ClientConfig.SubscriptionID
+
+		if c.CustomManagedImageSubscriptionId != "" {
+			defaultSubscriptionId = c.CustomManagedImageSubscriptionId
+		}
+
+		var imageId *string
+		var err error
+
+		if c.CustomManagedImageGalleryName != "" {
+			galleryImage, gErr := findManagedImageByGallery(s.client, c.CustomManagedImageName, defaultSubscriptionId, c.CustomManagedImageResourceGroupName, c.CustomManagedImageGalleryName)
+			imageId = galleryImage.Id
+			if gErr != nil {
+				return gErr
+			}
+
+		} else {
+			image, mErr := findManagedImageByName(s.client, c.CustomManagedImageName, defaultSubscriptionId, c.CustomManagedImageResourceGroupName)
+			imageId = image.Id
+			if mErr != nil {
+				return mErr
+			}
+		}
+
 		if err != nil {
 			return err
 		}
 
-		c.customManagedImageID = *image.Id
+		c.customManagedImageID = *imageId
 	}
 
 	return nil
@@ -73,6 +97,29 @@ func getResourceGroupNameFromId(id string) string {
 	// "/subscriptions/3f499422-dd76-4114-8859-86d526c9deb6/resourceGroups/packer-Resource-Group-yylnwsl30j/providers/...
 	xs := strings.Split(id, "/")
 	return xs[4]
+}
+
+func findManagedImageByGallery(client *AzureClient, name, subscriptionId, resourceGroupName, galleryName string) (*galleryimages.GalleryImage, error) {
+	managedImageContext, cancel := context.WithTimeout(context.TODO(), client.PollingDuration)
+	defer cancel()
+	if galleryName != "" {
+		galleryId := commonids.NewSharedImageGalleryID(subscriptionId, resourceGroupName, galleryName)
+		galleryImages, err := client.GalleryImagesClient.ListByGalleryComplete(managedImageContext, galleryId)
+
+		if err != nil {
+			return nil, err
+		}
+
+		for _, galleryImage := range galleryImages.Items {
+			if strings.EqualFold(name, *galleryImage.Name) {
+				return &galleryImage, nil
+			}
+		}
+
+	}
+
+	return nil, fmt.Errorf("Cannot find an image named '%s' in the resource group '%s' within the galery %s", name, resourceGroupName, galleryName)
+
 }
 
 func findManagedImageByName(client *AzureClient, name, subscriptionId, resourceGroupName string) (*images.Image, error) {
